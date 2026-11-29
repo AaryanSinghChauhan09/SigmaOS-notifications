@@ -26,6 +26,24 @@ Wiki documentation is available in the SigmaOS Wiki Staging repository:
 - [SigmaOS project](https://github.com/AaryanSinghChauhan09/Sigma)
 - [SigmaOS ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO)
 
+
+## Commands
+
+```sh
+usage: sigmaos-notify <command> [args]
+commands:
+  notify <app> <summary> [body] [priority]   post a notification
+  dismiss <id>                              dismiss by id
+  dismiss-app <app>                         dismiss all from an app
+  list                                      list active notifications
+  history                                   show dismissed history
+  expire <min-seq>                          expire notifications below seq
+  status                                    counts + state path
+priorities: low, normal, high, critical
+```
+
+Run `sigmaos-notify --help` (or with no arguments) for usage.
+
 ## See Also
 
 Related SigmaOS **System Services** repositories:
