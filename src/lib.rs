@@ -8,8 +8,10 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+use serde::{Deserialize, Serialize};
+
 /// Importance of a notification; higher sorts first.
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Priority {
     /// Informational.
     Low,
@@ -23,7 +25,7 @@ pub enum Priority {
 }
 
 /// A single notification posted by an app.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Notification {
     /// Daemon-assigned id.
     pub id: u64,
@@ -156,6 +158,16 @@ impl NotificationDaemon {
     /// Register an observer.
     pub fn add_observer(&mut self, observer: Box<dyn Observer>) {
         self.observers.push(observer);
+    }
+
+    /// Persistable snapshot of daemon state (excludes observers).
+    pub fn snapshot(&self) -> (Vec<Notification>, Vec<Notification>, u64, u64) {
+        (self.active.clone(), self.history.clone(), self.next_id, self.seq)
+    }
+
+    /// Restore daemon state from a snapshot. Observers are not restored.
+    pub fn restore(active: Vec<Notification>, history: Vec<Notification>, next_id: u64, seq: u64) -> Self {
+        Self { active, history, observers: Vec::new(), next_id, seq }
     }
 
     fn push_history(&mut self, n: Notification) {
