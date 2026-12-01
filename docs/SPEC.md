@@ -1,6 +1,6 @@
 # Notification Center — Specification
 
-Inspired by omacom/omarchy-notification-center-plugin.
+Inspired by omacom/sigmaos-notification-center-plugin.
 
 - D-Bus interface `org.freedesktop.Notifications` compatible
 - Actions: default, dismiss; hints: urgency, image-path, resident
