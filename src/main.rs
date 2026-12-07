@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_notifications::NotificationDaemon`.
 //! State persists as JSON under `$XDG_STATE_HOME/sigmaos/notifications.json`.
 
-use sigmaos_notifications::{NotificationDaemon, Priority};
 use serde::{Deserialize, Serialize};
+use sigmaos_notifications::{NotificationDaemon, Priority};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -22,7 +22,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -44,7 +46,12 @@ fn save(d: &NotificationDaemon) -> Result<(), String> {
         fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
     }
     let (active, history, next_id, seq) = d.snapshot();
-    let s = State { active, history, next_id, seq };
+    let s = State {
+        active,
+        history,
+        next_id,
+        seq,
+    };
     let text = serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?;
     fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))
 }
@@ -83,10 +90,20 @@ fn main() {
         match args[0].as_str() {
             "notify" => {
                 if args.len() < 3 {
-                    return Err("usage: sigmaos-notify notify <app> <summary> [body] [priority]".into());
+                    return Err(
+                        "usage: sigmaos-notify notify <app> <summary> [body] [priority]".into(),
+                    );
                 }
-                let body = if args.len() >= 4 { args[3].clone() } else { String::new() };
-                let priority = if args.len() >= 5 { parse_priority(&args[4])? } else { Priority::Normal };
+                let body = if args.len() >= 4 {
+                    args[3].clone()
+                } else {
+                    String::new()
+                };
+                let priority = if args.len() >= 5 {
+                    parse_priority(&args[4])?
+                } else {
+                    Priority::Normal
+                };
                 let id = daemon.notify(&args[1], &args[2], body, priority);
                 save(&daemon)?;
                 println!("posted notification id={id}");
@@ -114,7 +131,10 @@ fn main() {
             }
             "list" => {
                 for n in daemon.active() {
-                    println!("id={} [{}] {}: {} {}", n.id, format!("{:?}", n.priority), n.app, n.summary, n.body);
+                    println!(
+                        "id={} [{:?}] {}: {} {}",
+                        n.id, n.priority, n.app, n.summary, n.body
+                    );
                 }
                 if daemon.active().is_empty() {
                     println!("(no active notifications)");
@@ -122,7 +142,7 @@ fn main() {
             }
             "history" => {
                 for n in daemon.history() {
-                    println!("id={} [{}] {}: {}", n.id, format!("{:?}", n.priority), n.app, n.summary);
+                    println!("id={} [{:?}] {}: {}", n.id, n.priority, n.app, n.summary);
                 }
             }
             "expire" => {

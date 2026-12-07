@@ -162,12 +162,28 @@ impl NotificationDaemon {
 
     /// Persistable snapshot of daemon state (excludes observers).
     pub fn snapshot(&self) -> (Vec<Notification>, Vec<Notification>, u64, u64) {
-        (self.active.clone(), self.history.clone(), self.next_id, self.seq)
+        (
+            self.active.clone(),
+            self.history.clone(),
+            self.next_id,
+            self.seq,
+        )
     }
 
     /// Restore daemon state from a snapshot. Observers are not restored.
-    pub fn restore(active: Vec<Notification>, history: Vec<Notification>, next_id: u64, seq: u64) -> Self {
-        Self { active, history, observers: Vec::new(), next_id, seq }
+    pub fn restore(
+        active: Vec<Notification>,
+        history: Vec<Notification>,
+        next_id: u64,
+        seq: u64,
+    ) -> Self {
+        Self {
+            active,
+            history,
+            observers: Vec::new(),
+            next_id,
+            seq,
+        }
     }
 
     fn push_history(&mut self, n: Notification) {
