@@ -1,6 +1,6 @@
 ---
 name: sigmaos-notifications-maintenance
-description: Maintain SigmaOS-notifications (system): Unified notification daemon with urgency levels and action support
+description: "Maintain SigmaOS-notifications (system): Unified notification daemon with urgency levels and action support"
 ---
 
 # SigmaOS-notifications Maintenance & Parity Skill
