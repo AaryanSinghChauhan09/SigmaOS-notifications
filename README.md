@@ -48,6 +48,6 @@ Run `sigmaos-notify --help` (or with no arguments) for usage.
 
 Related SigmaOS **System Services** repositories:
 
-- [SigmaOS-pkg-core](../SigmaOS-pkg-core/README.md) — SigmaOS-pkg-core
-- [SigmaOS-skills](../SigmaOS-skills/README.md) — Skills component for SigmaOS
-- [SigmaOS-wiki-hub](../SigmaOS-wiki-hub/README.md) — SigmaOS-wiki-hub
+- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — SigmaOS-pkg-core
+- [SigmaOS-skills](https://github.com/AaryanSinghChauhan09/SigmaOS-skills) — Skills component for SigmaOS
+- [SigmaOS-wiki-hub](https://github.com/AaryanSinghChauhan09/SigmaOS-wiki-hub) — SigmaOS-wiki-hub
