@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-notifications` code, tests, manifests
 | **Category** | System Services |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "notifications", "notification-daemon", "urgency-levels" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** stable
+- **Test Evidence:** 8 cargo #[test] cases; see STATUS.md for verification evidence
+- **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
+- **CI Workflows:** rust-validation.yml
+- **Git State:** `main` @ 23e9e50; uncommitted changes present
 
 ## 3. Rules & Guidelines
 

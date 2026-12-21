@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-notifications
 - **Description:** Unified notification daemon with urgency levels and action support
-- **Implementation:** Rust crate — 2 source file(s), ~491 LOC
+- **Implementation:** Rust — 2 source file(s), ~491 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** no `tests/` dir · **CI workflows:** 2
 - **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
