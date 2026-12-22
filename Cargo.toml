@@ -2,7 +2,7 @@
 name = "sigmaos-notifications"
 version = "0.1.0"
 edition = "2021"
-description = "Unified notification daemon for SigmaOS"
+description = "Unified notification daemon with urgency levels and action support"
 license = "GPL-3.0-or-later"
 
 [lib]
