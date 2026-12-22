@@ -6,7 +6,7 @@ Unified notification daemon with urgency levels and action support
 
 SigmaOS-notifications is a SigmaOS component. **Language:** rust · **Category:** System Services
 
-**Provides:** `notifications` `notification-daemon` `urgency-levels`
+**Provides:** `notifications`, `notification-daemon`, `urgency-levels`
 
 **Depends on:** (none)
 
