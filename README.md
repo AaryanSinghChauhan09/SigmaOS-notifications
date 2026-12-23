@@ -44,6 +44,11 @@ priorities: low, normal, high, critical
 
 Run `sigmaos-notify --help` (or with no arguments) for usage.
 
+## What's next
+
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 Related SigmaOS **System Services** repositories:
