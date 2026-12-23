@@ -4,7 +4,7 @@ description = "Unified notification daemon with urgency levels and action suppor
 license = "GPL-3.0-or-later"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-notifications"
 engine = "notification_daemon"
-category = "System Services"
+category = "Applications"
 language = "rust"
 visibility = "public"
 
