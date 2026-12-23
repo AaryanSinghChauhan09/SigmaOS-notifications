@@ -14,5 +14,5 @@ provides = ["notifications", "notification-daemon", "urgency-levels"]
 depends_on = []
 
 [maturity]
-status = "stable"
+status = "Stable"
 version = "1.0.0"
