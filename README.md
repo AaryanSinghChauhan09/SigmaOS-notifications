@@ -53,6 +53,6 @@ Run `sigmaos-notify --help` (or with no arguments) for usage.
 
 Related SigmaOS **System Services** repositories:
 
-- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — SigmaOS-pkg-core
+- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — Package format core — name/version validation, dependency parsing, version-constraint matching
 - [SigmaOS-skills](https://github.com/AaryanSinghChauhan09/SigmaOS-skills) — Skills component for SigmaOS
-- [SigmaOS-wiki-hub](https://github.com/AaryanSinghChauhan09/SigmaOS-wiki-hub) — SigmaOS-wiki-hub
+- [SigmaOS-wiki-hub](https://github.com/AaryanSinghChauhan09/SigmaOS-wiki-hub) — Fleet wiki aggregator — page index build, search, browse by category, table of contents
